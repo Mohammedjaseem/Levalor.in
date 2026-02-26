@@ -1,0 +1,31 @@
+export const userPath = {
+  login: "/login",
+  register: "/register",
+  registerOTP: "/register-otp",
+  forgotPassword: "/forgot-password",
+  resetOTP: "/reset-otp",
+  resetPassword: "/reset-password",
+  booking: "/booking",
+  bookingProperty: "/booking/:orgId",
+  bookingRoom: "/booking/:orgId/room/:roomTypeId",
+  bookingFeedback: "/booking-feedback/:uniqueId",
+  contact: "/contact",
+  staffProfile: "/staff-profile/:id",
+};
+
+export const adminPath = {
+  home: "/",
+  profile: "/profile",
+  editProfile: "/edit-profile",
+  help: "/help",
+  dashboard: "/dashboard",
+  staffList: "/staff-list",
+  amenityTypes: "/amenity-types",
+  amenities: "/amenities",
+  roomTypes: "/room-types",
+  rooms: "/rooms-manage",
+  roomDetails: "/room-details/:id",
+  roomRates: "/room-rates",
+  mealPlans: "/meal-plans",
+  roomStatus: "/room-status",
+};
