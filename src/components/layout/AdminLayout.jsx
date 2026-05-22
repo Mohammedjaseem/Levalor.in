@@ -302,7 +302,7 @@ function AdminLayout({ children }) {
           id: 1,
           title: "Home",
           icon: <HomeOutlined className="text-xl" />,
-          path: adminPath.home,
+          path: userPath.home,
         },
       ];
     }
@@ -313,7 +313,7 @@ function AdminLayout({ children }) {
         id: 1,
         title: "Home",
         icon: <HomeOutlined className="text-xl" />,
-        path: adminPath.home,
+        path: userPath.home,
       },
     ];
 

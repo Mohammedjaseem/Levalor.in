@@ -45,7 +45,7 @@ const Help = () => {
               </p>
             </div>
             <Link
-              to={adminPath.home}
+              to={userPath.home}
               className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white rounded-lg font-medium transition-colors duration-200 shadow-md"
             >
               Back to Home

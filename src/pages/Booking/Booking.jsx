@@ -29,12 +29,12 @@ const Booking = () => {
     {
       id: organization.LRW,
       name: "Le'valor Resort Wayanad",
-      location: "Wayanad, Kerala",
+      location: "Meppadi, Kerala",
       type: "Resort",
       description:
         "Nestled in the lush hills of Wayanad, experience tranquility and luxury amidst nature's embrace. Perfect for romantic getaways and family retreats.",
       image:
-        "https://connectv2s3.s3.ap-south-1.amazonaws.com/le%27valor+web/Lev3.jpeg",
+        "https://connectv2s3.s3.ap-south-1.amazonaws.com/Media_Uploads/levalor-images/ccc4f865b5b04a21ab3d527435609fa0.jpeg",
       features: [
         "Mountain Views",
         "Spa & Wellness",
@@ -43,7 +43,7 @@ const Booking = () => {
         "Event Spaces",
       ],
       rating: 4.9,
-      status: "coming_soon",
+      status: "available",
     },
     {
       id: organization.LHT,

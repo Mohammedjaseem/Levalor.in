@@ -10,34 +10,39 @@ import { AiOutlineCopyright } from "react-icons/ai";
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
 import logoImage from "../../assets/images/logo.png";
 import { Link } from "react-router-dom";
+import { userPath } from "../../routes/routeConfig";
 
 const Footer = () => {
   const footerSections = [
     {
-      title: "Explore",
+      title: "Our Properties",
       links: [
-        { name: "Our Hotels", href: "/hotels" },
-        { name: "Destinations", href: "/destinations" },
-        { name: "Special Offers", href: "/offers" },
-        { name: "About Us", href: "/about" },
+        { name: "Le'valor Wayanad", href: userPath.propertyWayanad },
+        { name: "Le'valor Edappal", href: userPath.propertyEdappal },
+        {
+          name: "Le'valor Thrissur",
+          href: userPath.propertyThrissur,
+          badge: "Soon",
+        },
+        { name: "View All", href: userPath.booking },
+      ],
+    },
+    {
+      title: "Quick Links",
+      links: [
+        { name: "Book Now", href: userPath.booking },
+        { name: "About Us", href: "/#about" },
+        { name: "Amenities", href: "/#amenities" },
+        { name: "Gallery", href: "/#gallery" },
       ],
     },
     {
       title: "Support",
       links: [
-        { name: "Contact Us", href: "/contact" },
+        { name: "Contact Us", href: "/#contact" },
         { name: "FAQs", href: "/faqs" },
-        { name: "Booking Help", href: "/help" },
-        { name: "Cancellation Policy", href: "/cancellation" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "Careers", href: "/careers" },
         { name: "Privacy Policy", href: "/privacy" },
         { name: "Terms of Service", href: "/terms" },
-        { name: "Sitemap", href: "/sitemap" },
       ],
     },
   ];
@@ -55,8 +60,8 @@ const Footer = () => {
     },
     {
       icon: <MdLocationOn className="h-5 w-5" />,
-      text: "Wayanad | Edappal | Thrissur",
-      href: "#properties",
+      text: "Wayanad • Edappal • Thrissur",
+      href: "/#properties",
     },
   ];
 
@@ -65,75 +70,66 @@ const Footer = () => {
       Icon: FaFacebook,
       href: "#",
       label: "Facebook",
-      color: "hover:text-blue-600",
+      color: "hover:text-blue-500",
     },
     {
       Icon: FaInstagram,
       href: "#",
       label: "Instagram",
-      color: "hover:text-pink-600",
+      color: "hover:text-pink-500",
     },
     {
       Icon: FaTwitter,
       href: "#",
       label: "Twitter",
-      color: "hover:text-sky-500",
+      color: "hover:text-sky-400",
     },
     {
       Icon: FaLinkedin,
       href: "#",
       label: "LinkedIn",
-      color: "hover:text-blue-700",
+      color: "hover:text-blue-600",
     },
     {
       Icon: FaYoutube,
       href: "#",
       label: "YouTube",
-      color: "hover:text-red-600",
+      color: "hover:text-red-500",
     },
   ];
 
   return (
     <footer className="w-full bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white relative overflow-hidden">
-      {/* Decorative Elements */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 left-0 w-96 h-96 bg-yellow-500 rounded-full filter blur-3xl" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-16 relative z-10">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-12">
-          {/* Brand Column */}
+      <div className="max-w-7xl mx-auto px-4 py-14 sm:py-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+          {/* Brand */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="lg:col-span-1"
           >
-            <Link to="/" className="flex items-center mb-6">
-              <img
-                src={logoImage}
-                alt="Le'valor Hotels & Resorts"
-                className="h-12 mr-3"
-              />
+            <Link to="/" className="flex items-center mb-5">
+              <img src={logoImage} alt="Le'valor" className="h-12 mr-3" />
             </Link>
-
             <p className="text-blue-100 mb-6 text-sm leading-relaxed">
-              Experience unparalleled luxury at Le'valor Hotels & Resorts. Where
-              exceptional service meets breathtaking destinations across Kerala.
+              Experience unparalleled luxury at Le'valor Hotels & Resorts by
+              Crezenta — exceptional service meets breathtaking destinations
+              across Kerala.
             </p>
-
-            {/* Contact Info */}
             <div className="space-y-3">
               {contactInfo.map((item, index) => (
                 <a
                   key={index}
                   href={item.href}
-                  className="flex items-center gap-3 text-blue-200 hover:text-yellow-400 transition-colors duration-300 group"
+                  className="flex items-center gap-3 text-blue-200 hover:text-yellow-400 transition-colors group"
                 >
-                  <div className="text-yellow-400 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-yellow-400 group-hover:scale-110 transition-transform">
                     {item.icon}
                   </div>
                   <span className="text-sm">{item.text}</span>
@@ -142,7 +138,7 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Links Columns */}
+          {/* Links */}
           {footerSections.map((section, index) => (
             <motion.div
               key={section.title}
@@ -150,23 +146,27 @@ const Footer = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="lg:col-span-1"
             >
-              <h4 className="font-bold text-yellow-400 text-lg mb-6 relative inline-block">
+              <h4 className="font-bold text-yellow-400 text-lg mb-5 relative inline-block">
                 {section.title}
-                <div className="absolute -bottom-2 left-0 w-12 h-0.5 bg-yellow-400"></div>
+                <div className="absolute -bottom-2 left-0 w-12 h-0.5 bg-yellow-400" />
               </h4>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {section.links.map((link) => (
                   <li key={link.name}>
                     <Link
                       to={link.href}
-                      className="text-blue-100 hover:text-yellow-400 transition-all duration-300 text-sm flex items-center group"
+                      className="text-blue-100 hover:text-yellow-400 transition-all text-sm flex items-center gap-2 group"
                     >
-                      <span className="mr-2 text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <span className="text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity">
                         →
                       </span>
                       {link.name}
+                      {link.badge && (
+                        <span className="text-[10px] bg-amber-500 text-white px-1.5 py-0.5 rounded-full font-bold">
+                          {link.badge}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ))}
@@ -175,108 +175,74 @@ const Footer = () => {
           ))}
         </div>
 
-        {/* Newsletter Section */}
+        {/* Newsletter */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 mb-12 border border-white/10"
+          className="bg-white/5 backdrop-blur-sm rounded-3xl p-6 sm:p-8 mb-10 border border-white/10"
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left">
-              <h3 className="text-2xl font-bold text-yellow-400 mb-2">
+              <h3 className="text-xl sm:text-2xl font-bold text-yellow-400 mb-2">
                 Stay Updated
               </h3>
               <p className="text-blue-100 text-sm">
-                Subscribe to our newsletter for exclusive offers and updates
+                Subscribe for exclusive offers and updates
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="px-6 py-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-blue-300 focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all duration-300 w-full sm:w-64"
+                className="px-5 py-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-blue-300 focus:ring-2 focus:ring-yellow-400 w-full sm:w-64"
               />
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 bg-gradient-to-r from-yellow-400 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 text-blue-900 rounded-xl font-bold transition-all duration-300 shadow-lg whitespace-nowrap"
-              >
+              <button className="px-6 py-3 bg-gradient-to-r from-yellow-400 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 text-blue-900 rounded-xl font-bold shadow-lg whitespace-nowrap">
                 Subscribe
-              </motion.button>
+              </button>
             </div>
           </div>
         </motion.div>
 
-        {/* Divider */}
+        {/* Bottom */}
         <div className="border-t border-white/10 pt-8">
-          {/* Social Links & Copyright */}
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            {/* Social Links */}
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-blue-200 mr-3">Follow us:</span>
-              <div className="flex gap-3">
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-blue-200">Follow:</span>
+              <div className="flex gap-2">
                 {socialLinks.map(({ Icon, href, label, color }, index) => (
                   <motion.a
                     key={index}
                     href={href}
-                    whileHover={{ scale: 1.2, rotate: 5 }}
-                    whileTap={{ scale: 0.9 }}
-                    className={`w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/20 flex items-center justify-center text-white ${color} transition-all duration-300`}
+                    whileHover={{ scale: 1.15 }}
+                    className={`w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/20 flex items-center justify-center text-white ${color} transition-all`}
                     aria-label={label}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-4 w-4" />
                   </motion.a>
                 ))}
               </div>
             </div>
 
-            {/* Copyright */}
-            <div className="flex flex-col md:flex-row items-center gap-4 text-sm">
-              <div className="flex items-center text-blue-200">
-                <AiOutlineCopyright className="mr-1" />
-                <span>
-                  {new Date().getFullYear()} Le'valor Hotels & Resorts. All
-                  rights reserved.
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <Link
-                  to="/privacy"
-                  className="text-blue-200 hover:text-yellow-400 transition-colors"
-                >
-                  Privacy
-                </Link>
-                <span className="text-blue-400">•</span>
-                <Link
-                  to="/terms"
-                  className="text-blue-200 hover:text-yellow-400 transition-colors"
-                >
-                  Terms
-                </Link>
-                <span className="text-blue-400">•</span>
-                <Link
-                  to="/cookies"
-                  className="text-blue-200 hover:text-yellow-400 transition-colors"
-                >
-                  Cookies
-                </Link>
-              </div>
+            <div className="flex items-center text-blue-200 text-sm">
+              <AiOutlineCopyright className="mr-1" />
+              <span>
+                {new Date().getFullYear()} Le'valor Hotels & Resorts. All rights
+                reserved.
+              </span>
             </div>
           </div>
 
-          {/* Designer Credit */}
           <div className="text-center mt-6 pt-6 border-t border-white/10">
             <p className="text-blue-200 text-sm">
-              Designed & Developed with{" "}
+              Designed with{" "}
               <span className="text-red-500 animate-pulse">❤</span> by{" "}
               <a
                 href="https://www.bizforz.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-yellow-400 hover:text-yellow-300 font-bold transition-colors"
+                className="text-yellow-400 hover:text-yellow-300 font-bold"
               >
                 Bizforz
               </a>

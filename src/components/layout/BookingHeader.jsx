@@ -3,7 +3,7 @@ import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { MdClose } from "react-icons/md";
 import { HiMenuAlt2 } from "react-icons/hi";
 import { Phone, Language } from "@mui/icons-material";
-import { adminPath, userPath } from "../../routes/routeConfig";
+import { userPath } from "../../routes/routeConfig";
 import { motion, AnimatePresence } from "framer-motion";
 import iconImage from "../../assets/images/icon.png";
 import logoImage from "../../assets/images/logo.png";
@@ -58,7 +58,7 @@ const BookingHeader = () => {
 
   // Navigation items specific for booking pages
   const bookingNavItems = [
-    { label: "Home", link: adminPath.home },
+    { label: "Home", link: userPath.home },
     { label: "Properties", link: userPath.booking },
     { label: "Le'valor Edappal", link: userPath.booking + "/15" }, // orgId for LHE
   ];
@@ -120,7 +120,7 @@ const BookingHeader = () => {
           }`}
         >
           {/* Logo */}
-          <Link to={adminPath.home} className="flex items-center group">
+          <Link to={userPath.home} className="flex items-center group">
             <motion.div
               whileHover={{ scale: 1.05 }}
               className="flex items-center gap-3"
@@ -230,7 +230,7 @@ const BookingHeader = () => {
                 {/* Mobile Header */}
                 <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gradient-to-r from-blue-50 to-blue-50 dark:from-gray-800 dark:to-gray-700">
                   <Link
-                    to={adminPath.home}
+                    to={userPath.home}
                     className="flex items-center"
                     onClick={() => setSidenav(false)}
                   >
