@@ -83,7 +83,7 @@ function Login() {
                 );
 
                 toast.success("Logged In Successfully");
-                navigate(adminPath.home);
+                navigate(userPath.home);
               } else {
                 toast.success(
                   "Logged In Successfully, Set up profile to continue"
@@ -94,7 +94,7 @@ function Login() {
               console.error("Profile fetch failed:", profileError);
               const encodedUserData = btoa(JSON.stringify(loginResponse.data));
               localStorage.setItem("userData", encodedUserData);
-              navigate(adminPath.home);
+              navigate(userPath.home);
             }
           } else {
             toast.error("Organization not authorized.");

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import notFoundImage from "../../assets/images/404.png"; // Make sure to have this image in your project
-import { adminPath } from "../../routes/routeConfig";
+import { userPath } from "../../routes/routeConfig";
 
 const NotFound = () => {
   return (
@@ -28,7 +28,7 @@ const NotFound = () => {
 
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              to={adminPath.home}
+              to={userPath.home}
               className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors text-center shadow-lg hover:shadow-indigo-200"
             >
               Return to Home
@@ -45,7 +45,7 @@ const NotFound = () => {
             <p className="text-sm text-gray-500">
               Need help?{" "}
               <a
-                href={adminPath.home}
+                href={userPath.home}
                 className="text-indigo-600 hover:underline"
               >
                 Contact our support team

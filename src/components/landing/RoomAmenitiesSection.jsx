@@ -91,7 +91,7 @@ const RoomAmenitiesSection = () => {
           >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl group">
               <img
-                src="https://connectv2s3.s3.ap-south-1.amazonaws.com/le%27valor+web/Lev6.jpeg"
+                src="https://connectv2s3.s3.ap-south-1.amazonaws.com/le%27valor+web/Lev4.jpeg"
                 alt="Luxury Hotel Room"
                 className="rounded-3xl w-full h-[600px] object-cover transform group-hover:scale-110 transition-transform duration-700"
               />
