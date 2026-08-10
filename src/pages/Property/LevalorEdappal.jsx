@@ -15,7 +15,7 @@ import {
   Coffee,
   Briefcase,
   Bell,
-  Bath,
+  ShowerHead,
   Users,
   Sparkles,
   Calendar,
@@ -49,8 +49,8 @@ const LevalorEdappal = () => {
     { icon: Car, label: "Ample Parking" },
     { icon: Utensils, label: "Multi-Cuisine Restaurant" },
     { icon: Briefcase, label: "Conference Hall" },
-    { icon: Bath, label: "Hot Tub" },
-    { icon: Bell, label: "24/7 Room Service" },
+    { icon: ShowerHead, label: "Hot Water" },
+    { icon: Bell, label: "Room Service" },
     { icon: Users, label: "Banquet Facilities" },
     { icon: Coffee, label: "Complimentary Breakfast" },
     { icon: Sparkles, label: "Laundry Service" },
@@ -58,24 +58,24 @@ const LevalorEdappal = () => {
 
   const roomTypes = [
     {
-      name: "Standard Deluxe",
+      name: "Standard",
       description: "Elegant rooms with all modern comforts and city view",
       features: ["Queen Bed", "AC", '55" TV', "Mini Bar"],
-      image: levalorEdappalImages[2].src,
-    },
-    {
-      name: "Executive Suite",
-      description:
-        "Spacious suites with separate living area, ideal for business travelers",
-      features: ["King Bed", "Work Desk", "Sofa Area", "Premium Bath"],
       image: levalorEdappalImages[0].src,
     },
     {
-      name: "Family Room",
+      name: "Suite",
+      description:
+        "Spacious suites with separate living area, ideal for business travelers",
+      features: ["King Bed", "Work Desk", "Sofa Area", "Premium ShowerHead"],
+      image: levalorEdappalImages[2].src,
+    },
+    {
+      name: "Premium",
       description:
         "Roomy accommodations perfect for families with all amenities",
       features: ["2 Beds", "Extra Space", "Family Friendly", "Hot Water"],
-      image: levalorEdappalImages[4].src,
+      image: levalorEdappalImages[6].src,
     },
   ];
 
